@@ -28,6 +28,7 @@ body {
 }
 
 .filmesEmLancamento {
+    margin-left: 20px;
     display: flex;
     gap: 10px;
     
@@ -65,8 +66,14 @@ body {
 }
 
 .destaques {
+    margin-left: 20px;
     display: flex;
     gap: 10px;
 }
 
-
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #fff;
+    background: #111;
+}

@@ -1,19 +1,73 @@
 let listaDeFilmes = [
     {
         nome: "O Espetacular Homem-Aranha",
-        img: "https://media.themoviedb.org/t/p/w440_and_h660_face/gxSsFBCFuDhVQMCuIDoZcmHOqlY.jpg"
+        img: "https://media.themoviedb.org/t/p/w440_and_h660_face/gxSsFBCFuDhVQMCuIDoZcmHOqlY.jpg",
+        ano: 2012,
+        mes: "Julho",
+        classificacao: "13"
     },
     {
         nome: "Avatar: O Caminho da Água",
-        img: "https://media.themoviedb.org/t/p/w440_and_h660_face/hm6nONQOgVpKmRK5YUX9EqfJ0NH.jpg"
+        img: "https://media.themoviedb.org/t/p/w440_and_h660_face/hm6nONQOgVpKmRK5YUX9EqfJ0NH.jpg",
+        ano: 2022,
+        mes: "Dezembro",
+        classificacao: "13"
     },
     {
         nome: "Crepúsculo",
-        img: "https://media.themoviedb.org/t/p/w440_and_h660_face/e33qJrkBGQHWc93FgIuyYWnmeBQ.jpg"
+        img: "https://media.themoviedb.org/t/p/w440_and_h660_face/e33qJrkBGQHWc93FgIuyYWnmeBQ.jpg",
+        ano: 2008,
+        mes: "Novembro",
+        classificacao: "13"
     },
     {
         nome: "Coringa",
-        img: "https://media.themoviedb.org/t/p/w440_and_h660_face/po6NUzv3AC38yBDCLN0hfppdlAO.jpg"
+        img: "https://media.themoviedb.org/t/p/w440_and_h660_face/po6NUzv3AC38yBDCLN0hfppdlAO.jpg",
+        ano: 2019,
+        mes: "Outubro",
+        classificacao: "16"
+    },
+    {
+        nome: "A Odisséia",
+        img: "https://media.themoviedb.org/t/p/w440_and_h660_face/xBHCRB7zLIW41w8QskfwJhm32YF.jpg",
+        ano: 2026,
+        mes: "Julho",
+        classificacao: "14"
+    },
+    {
+        nome: "O Cobrador de Dívidas",
+        img: "https://media.themoviedb.org/t/p/w440_and_h660_face/qBKdfIV8YeReAYyzebW7R14vWhe.jpg",
+        ano: 2018,
+        mes: "Julho",
+        classificacao: "18"
+    },
+    {
+        nome: "Borderline",
+        img: "https://media.themoviedb.org/t/p/w440_and_h660_face/sAA2mjpYJFAKydtzG4P4aHC4mZk.jpg",
+        ano: 2019,
+        mes: "Abril",
+        classificacao: "16"
+    },
+    {
+        nome: "A Última Casa",
+        img: "https://media.themoviedb.org/t/p/w440_and_h660_face/AqOwuZ4X0Ssi3LIsYqXNw52IIvW.jpg",
+        ano: 2026,
+        mes: "Agosto",
+        classificacao: "14"
+    },
+    {
+        nome: "A Origem",
+        img: "https://media.themoviedb.org/t/p/w440_and_h660_face/9e3Dz7aCANy5aRUQF745IlNloJ1.jpg",
+        ano: 2010,
+        mes: "Agosto",
+        classificacao: "14"
+    },
+    {
+        nome: "Batman: O Cavaleiro das Trevas",
+        img: "https://media.themoviedb.org/t/p/w440_and_h660_face/itmAEE92LNrIdsU5LEHoyksVaY.jpg",
+        ano: 2008,
+        mes: "Julho",
+        classificacao: "12"
     }
 ];
 
@@ -76,25 +130,51 @@ barraDePesquisa.addEventListener("input", function(){
 })
 }
 
+//Tudo sobre os lançamentos
+{
+const divLancamentos = document.getElementById("filmesEmLancamento")
+    for (let i = 0; i < listaDeFilmes.length; i++){
+        if (listaDeFilmes[i].nome === ""){
+            break;
+        }
+        if (listaDeFilmes[i].ano >= 2026) {
+            const divFilmeAtual = document.createElement("div");
+            divFilmeAtual.className = "flash-card";
+            divLancamentos.appendChild(divFilmeAtual);
+
+            const img = document.createElement("img");
+            img.src = listaDeFilmes[i].img;
+            divFilmeAtual.appendChild(img);
+
+            const nome = document.createElement("h3");
+            nome.textContent = listaDeFilmes[i].nome
+            divFilmeAtual.appendChild(nome)
+        }
+    }
+}
 
 //Tudo sobre os destaques
 {
 const divDestaques = document.getElementById("destaques")
 function adicionarCardsAoDestaque(){
     for (let i = 0; i < listaDeFilmes.length; i++){
+        if (listaDeFilmes[i].nome === ""){
+            break;
+        }
         const divFilmeAtual = document.createElement("div");
         divFilmeAtual.className = "flash-card";
         divDestaques.appendChild(divFilmeAtual);
-
-
-        titulo = document.createElement("h3")
-        titulo.textContent = listaDeFilmes[i].nome
-
+  
         const img = document.createElement("img");
         img.src = listaDeFilmes[i].img;
         divFilmeAtual.appendChild(img);
+
+        titulo = document.createElement("h3")
+        titulo.textContent = listaDeFilmes[i].nome;
+        divFilmeAtual.appendChild(titulo);
     }
 }
 
 adicionarCardsAoDestaque()
 }
+
