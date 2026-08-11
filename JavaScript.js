@@ -149,6 +149,15 @@ const divLancamentos = document.getElementById("filmesEmLancamento")
             const nome = document.createElement("h3");
             nome.textContent = listaDeFilmes[i].nome
             divFilmeAtual.appendChild(nome)
+
+            //informações adicionais
+            const divInformacoes = document.createElement("div");
+            divFilmeAtual.appendChild(divInformacoes);
+
+            let texto = document.createElement("h3")
+            texto.textContent = "Alguma coisa"
+            divFilmeAtual.appendChild(texto)
+            
         }
     }
 }

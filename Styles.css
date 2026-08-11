@@ -54,8 +54,12 @@ body {
     transform: scale(1.1);
     transition: transform 0.4s ease-out;
 }
-.flash-card h3{
+.flash-card:hover h3{
+    display: block; 
+}
 
+.flash-card h3{
+    display: none;
     margin-bottom: -5px;
 }
 .flash-card h4{
