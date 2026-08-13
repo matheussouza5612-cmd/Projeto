@@ -31,6 +31,7 @@ body {
     margin-left: 20px;
     display: flex;
     gap: 10px;
+    align-items: flex-start;
     
 }
 
@@ -46,7 +47,7 @@ body {
     height: 100%;
     width: 150px;
     height: 200px;
-    object-fit: cover;
+    object-fit: fill;
     margin-bottom: -10px;
     border-radius: 5px;
 }
@@ -54,12 +55,8 @@ body {
     transform: scale(1.1);
     transition: transform 0.4s ease-out;
 }
-.flash-card:hover h3{
-    display: block; 
-}
 
 .flash-card h3{
-    display: none;
     margin-bottom: -5px;
 }
 .flash-card h4{
@@ -67,12 +64,17 @@ body {
     width: 150px;
     overflow: hidden;
     color: rgba(255, 255, 255, 0.567);
+    display: none;
+}
+.flash-card:hover h4{
+    display: block;
 }
 
 .destaques {
     margin-left: 20px;
     display: flex;
     gap: 10px;
+    align-items: flex-start;
 }
 
 footer {

@@ -130,6 +130,15 @@ barraDePesquisa.addEventListener("input", function(){
 })
 }
 
+//Classificação de idade
+{
+    const inputClassificacao = document.getElementById("filtroClassificacao")
+    let valorDaClasificacao = inputClassificacao.value
+    inputClassificacao.addEventListener("input", function(){
+        valorDaClasificacao = inputClassificacao.value.toLowerCase()
+    })
+}
+
 //Tudo sobre os lançamentos
 {
 const divLancamentos = document.getElementById("filmesEmLancamento")
@@ -154,7 +163,7 @@ const divLancamentos = document.getElementById("filmesEmLancamento")
             const divInformacoes = document.createElement("div");
             divFilmeAtual.appendChild(divInformacoes);
 
-            let texto = document.createElement("h3")
+            let texto = document.createElement("h4")
             texto.textContent = "Alguma coisa"
             divFilmeAtual.appendChild(texto)
             
