@@ -83,3 +83,10 @@ footer {
     color: #fff;
     background: #111;
 }
+
+.filtro {
+    position: relative;
+}
+.filtro select{
+    position: absolute;
+}

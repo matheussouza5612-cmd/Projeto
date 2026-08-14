@@ -130,69 +130,76 @@ barraDePesquisa.addEventListener("input", function(){
 })
 }
 
-//Classificação de idade
-{
-    const inputClassificacao = document.getElementById("filtroClassificacao")
-    let valorDaClasificacao = inputClassificacao.value
-    inputClassificacao.addEventListener("input", function(){
-        valorDaClasificacao = inputClassificacao.value.toLowerCase()
-    })
-}
-
 //Tudo sobre os lançamentos
 {
-const divLancamentos = document.getElementById("filmesEmLancamento")
-    for (let i = 0; i < listaDeFilmes.length; i++){
-        if (listaDeFilmes[i].nome === ""){
-            break;
+function carregarLancamentos(){
+    const divLancamentos = document.getElementById("filmesEmLancamento")
+    divLancamentos.innerHTML = ""
+        for (let i = 0; i < listaDeFilmes.length; i++){
+            if (listaDeFilmes[i].nome === ""){
+                continue;
+            }
+            if (listaDeFilmes[i].ano >= 2026 && idadeMinima >= listaDeFilmes[i].classificacao) {
+                const divFilmeAtual = document.createElement("div");
+                divFilmeAtual.className = "flash-card";
+                divLancamentos.appendChild(divFilmeAtual);
+
+                const img = document.createElement("img");
+                img.src = listaDeFilmes[i].img;
+                divFilmeAtual.appendChild(img);
+
+                const nome = document.createElement("h3");
+                nome.textContent = listaDeFilmes[i].nome
+                divFilmeAtual.appendChild(nome)
+
+                //informações adicionais
+                const divInformacoes = document.createElement("div");
+                divFilmeAtual.appendChild(divInformacoes);
+
+                let texto = document.createElement("h4")
+                texto.textContent = "Alguma coisa"
+                divFilmeAtual.appendChild(texto)
+                
+            }
         }
-        if (listaDeFilmes[i].ano >= 2026) {
-            const divFilmeAtual = document.createElement("div");
-            divFilmeAtual.className = "flash-card";
-            divLancamentos.appendChild(divFilmeAtual);
-
-            const img = document.createElement("img");
-            img.src = listaDeFilmes[i].img;
-            divFilmeAtual.appendChild(img);
-
-            const nome = document.createElement("h3");
-            nome.textContent = listaDeFilmes[i].nome
-            divFilmeAtual.appendChild(nome)
-
-            //informações adicionais
-            const divInformacoes = document.createElement("div");
-            divFilmeAtual.appendChild(divInformacoes);
-
-            let texto = document.createElement("h4")
-            texto.textContent = "Alguma coisa"
-            divFilmeAtual.appendChild(texto)
-            
-        }
-    }
 }
-
+}
 //Tudo sobre os destaques
 {
-const divDestaques = document.getElementById("destaques")
-function adicionarCardsAoDestaque(){
-    for (let i = 0; i < listaDeFilmes.length; i++){
-        if (listaDeFilmes[i].nome === ""){
-            break;
-        }
-        const divFilmeAtual = document.createElement("div");
-        divFilmeAtual.className = "flash-card";
-        divDestaques.appendChild(divFilmeAtual);
-  
-        const img = document.createElement("img");
-        img.src = listaDeFilmes[i].img;
-        divFilmeAtual.appendChild(img);
+function carregarDestaques(){
+    const divDestaques = document.getElementById("destaques")
+    divDestaques.innerHTML = ""
+        for (let i = 0; i < listaDeFilmes.length; i++){
+            if (listaDeFilmes[i].nome === ""){
+                break;
+            }
+            if (idadeMinima >= listaDeFilmes[i].classificacao){
+                const divFilmeAtual = document.createElement("div");
+                divFilmeAtual.className = "flash-card";
+                divDestaques.appendChild(divFilmeAtual);
+        
+                const img = document.createElement("img");
+                img.src = listaDeFilmes[i].img;
+                divFilmeAtual.appendChild(img);
 
-        titulo = document.createElement("h3")
-        titulo.textContent = listaDeFilmes[i].nome;
-        divFilmeAtual.appendChild(titulo);
+                titulo = document.createElement("h3")
+                titulo.textContent = listaDeFilmes[i].nome;
+                divFilmeAtual.appendChild(titulo);
+            }
+        }
     }
 }
 
-adicionarCardsAoDestaque()
-}
+const filtroClassificacao = document.getElementById("filtroClassificacao")
+let idadeMinima = 18
+filtroClassificacao.addEventListener("click",function(){
+    console.log(filtroClassificacao.value)
+    idadeMinima = filtroClassificacao.value
+    preload()
+})
 
+function preload(){
+    carregarDestaques()
+    carregarLancamentos()
+}
+preload()
