@@ -1,3 +1,26 @@
+async function testeAPI(opcao) {
+    const genresMovieList = "https://api.themoviedb.org/3/discover/movie?include_adult=false&include_video=false&language=en-US&page=1&sort_by=popularity.desc"
+    const discoverMovies = "https://api.themoviedb.org/3/discover/movie?include_adult=false&include_video=false&language=en-US&page=1&sort_by=popularity.desc"
+    
+    let escolhido = genresMovieList
+    if (opcao == genresMovieList){
+        escolhido = genresMovieList
+    }
+    const resposta = await fetch(
+        escolhido,
+        {    
+        method: "GET",
+            headers: {
+                "Authorization": 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJiNGQ4ZmM5MTk3MGI5ZDY3Y2Q0YzQxZTY2ZDY4OTgzMyIsIm5iZiI6MTc4NzI1MTkwNy43MjMsInN1YiI6IjZhODc0Y2MzMTI2NWIzNzJjOWZiODliOSIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.giktiB_1z_UOP3doi8rsl-20cLMG-UaZ7DPTfoJcrjs'
+            }
+        }
+        )
+        const dados = await resposta.json();
+        console.log(dados)
+        return dados;
+}   
+testeAPI()
+
 let listaDeFilmes = [
     {
         nome: "O Espetacular Homem-Aranha",
@@ -131,25 +154,24 @@ barraDePesquisa.addEventListener("input", function(){
 }
 
 //Tudo sobre os lançamentos
-{
-function carregarLancamentos(){
+async function carregarLancamentos(){
     const divLancamentos = document.getElementById("filmesEmLancamento")
+    let movies = await testeAPI()
     divLancamentos.innerHTML = ""
-        for (let i = 0; i < listaDeFilmes.length; i++){
-            if (listaDeFilmes[i].nome === ""){
-                continue;
-            }
-            if (listaDeFilmes[i].ano >= 2026 && idadeMinima >= listaDeFilmes[i].classificacao) {
+        for (let i = 0; i < movies.results.length; i++){
+            let ano = movies.results[i].release_date.slice(0,4)
+
+            
                 const divFilmeAtual = document.createElement("div");
                 divFilmeAtual.className = "flash-card";
                 divLancamentos.appendChild(divFilmeAtual);
 
                 const img = document.createElement("img");
-                img.src = listaDeFilmes[i].img;
+                img.src = "https://image.tmdb.org/t/p/w500" + movies.results[i].poster_path;
                 divFilmeAtual.appendChild(img);
 
                 const nome = document.createElement("h3");
-                nome.textContent = listaDeFilmes[i].nome
+                nome.textContent = movies.results[i].title;
                 divFilmeAtual.appendChild(nome)
 
                 //informações adicionais
@@ -160,35 +182,37 @@ function carregarLancamentos(){
                 texto.textContent = "Alguma coisa"
                 divFilmeAtual.appendChild(texto)
                 
-            }
         }
 }
-}
+
 //Tudo sobre os destaques
-{
-function carregarDestaques(){
+async function carregarDestaques(){
     const divDestaques = document.getElementById("destaques")
+    let movies = await testeAPI()
     divDestaques.innerHTML = ""
-        for (let i = 0; i < listaDeFilmes.length; i++){
-            if (listaDeFilmes[i].nome === ""){
-                break;
-            }
-            if (idadeMinima >= listaDeFilmes[i].classificacao){
+        for (let i = 0; i < movies.results.length; i++){
+
                 const divFilmeAtual = document.createElement("div");
                 divFilmeAtual.className = "flash-card";
                 divDestaques.appendChild(divFilmeAtual);
         
                 const img = document.createElement("img");
-                img.src = listaDeFilmes[i].img;
+                img.src = "https://image.tmdb.org/t/p/w500" + movies.results[i].poster_path;
                 divFilmeAtual.appendChild(img);
 
                 titulo = document.createElement("h3")
-                titulo.textContent = listaDeFilmes[i].nome;
+                titulo.textContent = movies.results[i].title;
                 divFilmeAtual.appendChild(titulo);
-            }
+
+                const divInformacoes = document.createElement("div");
+                divFilmeAtual.appendChild(divInformacoes);
+
+                let texto = document.createElement("h4")
+                texto.textContent = "";
+                divFilmeAtual.appendChild(texto)
         }
     }
-}
+
 
 const filtroClassificacao = document.getElementById("filtroClassificacao")
 let idadeMinima = 18
