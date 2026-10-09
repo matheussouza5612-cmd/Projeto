@@ -11,6 +11,9 @@ async function testeAPI(opcao, ref) {
     if (opcao == "popularidade"){
         escolhido = "https://api.themoviedb.org/3/movie/popular?language=pt-BR&page=1"
     }
+    if (opcao == "lancamento"){
+        escolhido = "https://api.themoviedb.org/3/discover/movie?include_adult=false&include_video=false&language=en-US&page=1&sort_by=primary_release_date.desc"
+    }
     const resposta = await fetch(
         escolhido,
         {    
@@ -95,16 +98,16 @@ async function carregarLancamentos(){
     let filmesAtuais = []
 
     for (let i = 0; filmesAtuais.length < quantosFilmes; i++){
-        let pag = await testeAPI(null, i + 1)
+        let pag = await testeAPI("lancamento", i + 1)
         let dataDeAgora = new Date()
 
         for (let j = 0; j < pag.results.length; j++){
             if (filmesAtuais.length >= quantosFilmes){
                 break
             }
-            let dataDoFilme = new Date(pag.results[i].release_date)
+            let dataDoFilme = new Date(pag.results[j].release_date)
             
-            if ((dataDeAgora - dataDoFilme)/86400000 > 60 || pag.results[i].adult == false){
+            if ((dataDeAgora - dataDoFilme)/86400000 < 60 || pag.results[i].adult == false){
                 filmesAtuais.push(pag.results[j])
                 console.log("adicionado filme")
             }
